@@ -1,0 +1,326 @@
+:root {
+            --bg: #f7f8fc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+
+            --accent-age: #6366f1;
+            /* indigo  */
+            --accent-quote: #ec4899;
+            /* pink    */
+            --accent-password: #14b8a6;
+            /* teal    */
+
+            --gradient: linear-gradient(90deg, #6366f1 0%, #ec4899 55%, #f59e0b 100%);
+
+            --radius: 18px;
+            --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
+            --shadow-hover: 0 18px 40px -16px rgba(15, 23, 42, 0.30);
+        }
+
+        /* ---------- Reset ---------- */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Soft decorative glow behind the page */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(600px circle at 10% 0%, rgba(99, 102, 241, 0.12), transparent 60%),
+                radial-gradient(600px circle at 90% 8%, rgba(236, 72, 153, 0.12), transparent 60%);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* ---------- Layout ---------- */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ---------- Header ---------- */
+        .site-header {
+            padding: 22px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            border-radius: 10px;
+        }
+
+        .brand-mark {
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .brand:focus-visible {
+            outline: 3px solid var(--accent-age);
+            outline-offset: 4px;
+        }
+
+        /* ---------- Hero ---------- */
+        .hero.container {
+            max-width: 860px;
+            text-align: center;
+            padding-top: 56px;
+            padding-bottom: 24px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.25);
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gradient);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+            animation: pulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                box-shadow: 0 0 0 9px rgba(99, 102, 241, 0);
+            }
+        }
+
+        .hero-title {
+            margin: 22px 0 14px;
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+        }
+
+        .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            margin: 0 auto;
+            max-width: 620px;
+            font-size: clamp(1rem, 2.2vw, 1.15rem);
+            color: var(--muted);
+        }
+
+        /* ---------- Tools grid ---------- */
+        .tools {
+            padding-top: 44px;
+            padding-bottom: 72px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        /* ---------- Tool card ---------- */
+        .tool-card {
+            --accent: #6366f1;
+            /* overridden inline per card */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 30px 26px 24px;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            color: var(--text);
+            text-decoration: none;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+        }
+
+        /* Colored strip along the top of each card */
+        .tool-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .tool-card:hover,
+        .tool-card:focus-visible {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-hover);
+            outline: none;
+        }
+
+        .tool-card:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .tool-icon {
+            display: grid;
+            place-items: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 10px 22px -10px var(--accent);
+        }
+
+        .tool-title {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .tool-desc {
+            margin: 0;
+            flex: 1;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .tool-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .arrow {
+            display: inline-block;
+            transition: transform 0.25s ease;
+        }
+
+        .tool-card:hover .arrow,
+        .tool-card:focus-visible .arrow {
+            transform: translateX(4px);
+        }
+
+        /* ---------- Footer ---------- */
+        .site-footer {
+            padding: 26px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .footer-inner p {
+            margin: 0;
+        }
+
+        .footer-meta {
+            opacity: 0.8;
+        }
+
+        /* ---------- Dark mode ---------- */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0b1120;
+                --surface: #111a2e;
+                --text: #e8edf7;
+                --muted: #94a3b8;
+                --border: #1e293b;
+                --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+                --shadow-hover: 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+            }
+        }
+
+        /* ---------- Motion preferences ---------- */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* ---------- Small screens ---------- */
+        @media (max-width: 520px) {
+            .hero.container {
+                padding-top: 40px;
+            }
+
+            .tool-card {
+                padding: 26px 20px 20px;
+            }
+        }
